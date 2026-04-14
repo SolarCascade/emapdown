@@ -1,0 +1,87 @@
+{
+    "name":  "emapdown",
+    "private":  true,
+    "version":  "1.0.0",
+    "description":  "EMAPDOWN local-first desktop map downloader for direct tile download and stitching.",
+    "author":  "EvoSpatial",
+    "license":  "MIT",
+    "type":  "module",
+    "main":  "electron/main.cjs",
+    "scripts":  {
+                    "dev":  "concurrently \"vite\" \"wait-on http://127.0.0.1:5174 \u0026\u0026 npx electron .\"",
+                    "electron:dev":  "npx electron .",
+                    "build:icons":  "node scripts/generate-icons.mjs",
+                    "build":  "vite build",
+                    "pack:desktop":  "npm run build:icons \u0026\u0026 npm run build \u0026\u0026 electron-builder --dir",
+                    "dist:desktop":  "npm run build:icons \u0026\u0026 npm run build \u0026\u0026 electron-builder --win nsis portable",
+                    "preview":  "vite preview",
+                    "test:stitch":  "node scripts/test-stitch-logic.mjs",
+                    "restitch:session":  "node scripts/restitch-session.mjs"
+                },
+    "build":  {
+                  "appId":  "com.evospatial.emapdown",
+                  "productName":  "EMAPDOWN",
+                  "copyright":  "Copyright (c) 2026 EvoSpatial",
+                  "directories":  {
+                                      "output":  "release"
+                                  },
+                  "icon":  "electron/icons/icon.ico",
+                  "files":  [
+                                "dist/**/*",
+                                "electron/**/*",
+                                "package.json"
+                            ],
+                  "extraResources":  [
+                                         {
+                                             "from":  "electron/runtime-config.json",
+                                             "to":  "runtime-config.json"
+                                         }
+                                     ],
+                  "asarUnpack":  [
+                                     "node_modules/sharp/**/*",
+                                     "node_modules/@img/**/*"
+                                 ],
+                  "win":  {
+                              "target":  [
+                                             "nsis",
+                                             "portable"
+                                         ],
+                              "icon":  "electron/icons/icon.ico",
+                              "requestedExecutionLevel":  "asInvoker",
+                              "signAndEditExecutable":  false
+                          },
+                  "nsis":  {
+                               "oneClick":  false,
+                               "allowToChangeInstallationDirectory":  true,
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true,
+                               "shortcutName":  "EMAPDOWN",
+                               "uninstallDisplayName":  "EMAPDOWN",
+                               "installerIcon":  "electron/icons/icon.ico",
+                               "uninstallerIcon":  "electron/icons/icon.ico",
+                               "installerHeaderIcon":  "electron/icons/icon.ico",
+                               "artifactName":  "EMAPDOWN-${version}-${arch}-setup.${ext}"
+                           },
+                  "portable":  {
+                                   "artifactName":  "EMAPDOWN-${version}-${arch}-portable.${ext}"
+                               }
+              },
+    "devDependencies":  {
+                            "electron":  "^41.0.2",
+                            "electron-builder":  "^26.0.12",
+                            "png-to-ico":  "^2.1.8",
+                            "typescript":  "~5.9.3",
+                            "vite":  "^7.3.1",
+                            "wait-on":  "^9.0.4"
+                        },
+    "dependencies":  {
+                         "@esri/wayback-core":  "^1.0.10",
+                         "@tmcw/togeojson":  "^7.1.2",
+                         "concurrently":  "^9.2.1",
+                         "file-saver":  "^2.0.5",
+                         "jszip":  "^3.10.1",
+                         "leaflet":  "^1.9.4",
+                         "sharp":  "^0.34.5",
+                         "shpjs":  "^6.2.0"
+                     }
+}

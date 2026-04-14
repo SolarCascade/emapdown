@@ -1,0 +1,62 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment secrets
+.env
+.env.*
+!.env.*.example
+
+# Packaging outputs
+release/
+
+# Temporary files
+tmp/
+temp_wayback/
+tmp_*.txt
+tmp_*.log
+server-test*.log
+*.err
+*.out
+
+# Local helper and repair files
+index.linefix.sample.html
+index.repaired.sample.html
+cp1252-sample.txt
+00d77353ffbe4f1515c56837498ab989.png
+
+# Private support assets
+public/support/official-account.jpg
+public/support/official-account.png
+public/support/wechat-appreciation.png
+public/support/wechat-appreciation-card.png
+
+# Local app / Codex state
+.codex/
+
+# Certificates and keys
+*.pem
+*.pfx
+*.key
+*.crt

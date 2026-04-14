@@ -1,0 +1,41 @@
+{
+  "jobId": "job-demo-001",
+  "status": "ready",
+  "stage": "ready",
+  "selectionExtent": {
+    "type": "bbox",
+    "crs": "EPSG:4326",
+    "west": 121.4671,
+    "south": 31.2234,
+    "east": 121.4789,
+    "north": 31.2318
+  },
+  "mode": "phase0-demo",
+  "sceneId": "scene-demo-urban-001",
+  "previewUrl": "/preview/scene/scene-demo-urban-001",
+  "timing": {
+    "submittedAt": "2026-03-19T09:10:00Z",
+    "startedAt": "2026-03-19T09:10:02Z",
+    "readyAt": "2026-03-19T09:11:05Z",
+    "durationMs": 63000
+  },
+  "messages": [
+    {
+      "stage": "validating-area",
+      "label": "Validating selected area"
+    },
+    {
+      "stage": "packing-scene",
+      "label": "Preparing 3D structures"
+    },
+    {
+      "stage": "preparing-preview",
+      "label": "Lighting and packaging preview"
+    }
+  ],
+  "meta": {
+    "qualityTier": "preview",
+    "datasetTier": "small",
+    "runtimeTier": "balanced"
+  }
+}

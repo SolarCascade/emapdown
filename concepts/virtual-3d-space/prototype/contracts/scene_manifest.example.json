@@ -1,0 +1,34 @@
+{
+  "sceneId": "scene-demo-urban-001",
+  "label": "Urban Block Demo",
+  "assetRoot": "/assets/virtual-3d-space/scenes/scene-demo-urban-001/",
+  "selectionExtent": {
+    "type": "bbox",
+    "crs": "EPSG:4326",
+    "west": 121.4671,
+    "south": 31.2234,
+    "east": 121.4789,
+    "north": 31.2318
+  },
+  "assets": {
+    "terrainAsset": "terrain.glb",
+    "buildingsAsset": "buildings.glb",
+    "roadsAsset": "roads.glb",
+    "vegetationAsset": "vegetation.glb",
+    "waterAsset": "water.glb"
+  },
+  "environmentPresetId": "env-day-clear-01",
+  "cameraPresetIds": [
+    "cam-entry-01",
+    "cam-overview-01",
+    "cam-skylane-01"
+  ],
+  "thumbnail": "thumb.jpg",
+  "meta": {
+    "mode": "phase0-demo",
+    "qualityTier": "preview",
+    "datasetTier": "small",
+    "runtimeTier": "balanced",
+    "stylePreset": "clean-cinematic"
+  }
+}

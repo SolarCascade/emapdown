@@ -1,0 +1,13 @@
+{
+  "id": "cam-entry-01",
+  "label": "Entry Flyover",
+  "position": {
+    "longitude": 121.4736,
+    "latitude": 31.2281,
+    "height": 680.0
+  },
+  "heading": 42.0,
+  "pitch": -32.0,
+  "roll": 0.0,
+  "durationMs": 6500
+}

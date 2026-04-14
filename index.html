@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMAPDOWN - &#26412;&#22320;&#22320;&#22270;&#19979;&#36733;&#24037;&#20855;</title>
+  <meta name="description" content="&#26412;&#22320;&#20248;&#20808;&#30340;&#22320;&#22270;&#19979;&#36733;&#24037;&#20855;&#65292;&#25903;&#25345;&#22810;&#22270;&#28304;&#12289;&#25209;&#37327;&#19979;&#36733;&#12289;&#25340;&#25509;&#19982;&#26684;&#24335;&#36716;&#25442;&#12290;" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.onerror = function(msg, url, line) {
+      console.error('[Browser Error]', msg, 'at', url, ':', line);
+      return false;
+    };
+    window.addEventListener('load', () => {
+      console.log('[App] Window loaded');
+      setTimeout(() => {
+        if (!window.__EMAPDOWN_BOOT_OK__) {
+          console.error('[App] Main module did not finish bootstrapping.');
+          document.body.prepend(Object.assign(document.createElement('div'), {
+            textContent: 'FATAL: Application failed to initialize. Please check console.',
+            style: 'background: red; color: white; padding: 10px; position: fixed; top: 0; width: 100%; z-index: 9999;'
+          }));
+        }
+      }, 2000);
+    });
+  </script>
+</head>
+
+<body>
+  <div id="app-boot" class="app-boot-screen" aria-hidden="true">
+    <div class="app-boot-card">
+      <div class="app-boot-brand">
+        <div class="app-boot-mark">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="10" r="3" />
+            <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z" />
+          </svg>
+        </div>
+        <div class="app-boot-copy">
+          <span class="app-boot-kicker">EvoSpatial</span>
+          <strong>EMAPDOWN</strong>
+          <p>&#27491;&#22312;&#20934;&#22791;&#22320;&#22270;&#24037;&#20316;&#21488;...</p>
+        </div>
+      </div>
+      <div class="app-boot-progress">
+        <span class="app-boot-progress-bar"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="auth-modal" class="auth-modal hidden">
+    <div class="auth-box">
+      <div class="auth-header">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <div class="auth-brand-badge">EMAPDOWN</div>
+        <h2>&#69;&#77;&#65;&#80;&#68;&#79;&#87;&#78; &#22320;&#22270;&#19979;&#36733;&#24037;&#20316;&#21488;</h2>
+        <p>&#26412;&#22320;&#20248;&#20808;&#30340;&#22320;&#22270;&#19979;&#36733;&#19982;&#25340;&#25509;&#24037;&#20316;&#21488;&#12290;</p>
+      </div>
+      <div class="auth-form">
+        <div class="input-group">
+          <input type="text" id="auth-username" placeholder="&#29992;&#25143;&#21517;&#25110;&#37038;&#31665;" required />
+        </div>
+        <div id="auth-email-group" class="input-group hidden">
+          <input type="email" id="auth-email" placeholder="&#27880;&#20876;&#37038;&#31665;" autocomplete="email" />
+        </div>
+        <div class="input-group">
+          <input type="password" id="auth-password" placeholder="&#23494;&#30721;" required />
+        </div>
+        <button id="btn-login" class="btn btn-primary auth-btn">&#30331;&#24405;&#31995;&#32479;</button>
+        <div class="auth-secondary-actions">
+          <button id="btn-show-register" class="btn btn-secondary auth-btn auth-secondary-btn">&#27880;&#20876;&#36134;&#21495;</button>
+          <button id="btn-show-reset" class="btn btn-ghost auth-btn auth-secondary-btn">&#37325;&#32622;&#23494;&#30721;</button>
+        </div>
+        <div id="auth-register-fields" class="auth-panel hidden">
+          <div class="input-group">
+            <input type="password" id="auth-password-confirm" placeholder="&#30830;&#35748;&#23494;&#30721;" autocomplete="new-password" />
+          </div>
+          <p id="auth-register-tip" class="auth-tip">&#27880;&#20876;&#25104;&#21151;&#21518;&#20250;&#33258;&#21160;&#30331;&#24405;&#65292;&#24314;&#35758;&#22635;&#20889;&#21487;&#29992;&#37038;&#31665;&#20197;&#20415;&#25509;&#25910;&#39564;&#35777;&#30721;&#21644;&#25214;&#22238;&#23494;&#30721;&#12290;</p>
+        </div>
+        <div id="auth-error" class="auth-error hidden"></div>
+        <button id="btn-register" class="btn btn-secondary auth-btn auth-panel hidden">&#27880;&#20876;&#36134;&#21495;</button>
+        <button id="btn-cancel-register" class="btn btn-ghost auth-btn auth-secondary-btn auth-panel hidden">&#36820;&#22238;&#30331;&#24405;</button>
+        <div id="auth-reset-panel" class="auth-reset-panel hidden">
+          <h3 class="auth-reset-title">&#37325;&#32622;&#23494;&#30721;</h3>
+          <div class="input-group">
+            <input type="text" id="auth-reset-code" placeholder="&#37325;&#32622;&#39564;&#35777;&#30721;" autocomplete="one-time-code" />
+          </div>
+          <div class="input-group">
+            <input type="password" id="auth-reset-password" placeholder="&#26032;&#23494;&#30721;" autocomplete="new-password" />
+          </div>
+          <div class="input-group">
+            <input type="password" id="auth-reset-password-confirm" placeholder="&#30830;&#35748;&#26032;&#23494;&#30721;" autocomplete="new-password" />
+          </div>
+          <button id="btn-request-reset-email" class="btn btn-secondary auth-btn">&#21457;&#36865;&#37325;&#32622;&#30721;</button>
+          <button id="btn-reset-password" class="btn btn-ghost auth-btn">&#25552;&#20132;&#37325;&#32622;</button>
+          <button id="btn-cancel-reset" class="btn btn-ghost auth-btn auth-secondary-btn">&#36820;&#22238;&#30331;&#24405;</button>
+          <p class="auth-tip auth-reset-tip">&#36755;&#20837;&#29992;&#25143;&#21517;&#25110;&#24050;&#39564;&#35777;&#37038;&#31665;&#21518;&#65292;&#21487;&#21457;&#36865;&#37325;&#32622;&#39564;&#35777;&#30721;&#12290;</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="10" r="3" />
+            <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z" />
+          </svg>
+          <h1>EMAPDOWN</h1>
+        </div>
+        <p class="subtitle">&#26412;&#22320;&#22320;&#22270;&#19979;&#36733;&#24037;&#20855; <a href="#" id="btn-logout" class="logout-link hidden">&#36864;&#20986;&#30331;&#24405; (<span id="current-username"></span>)</a></p>
+      </div>
+
+      <div class="sidebar-content">
+        <section class="panel-section search-section">
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="map-search-input" placeholder="&#25628;&#32034;&#22320;&#22336;&#12289;&#22320;&#21517;&#25110;&#22352;&#26631;..." class="search-input" />
+            <div id="search-loading" class="search-spinner hidden"></div>
+          </div>
+          <div id="search-results" class="search-results-dropdown hidden"></div>
+        </section>
+
+        <section class="panel-section">
+          <h3 class="section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            &#22320;&#22270;&#22270;&#28304;
+          </h3>
+          <div id="provider-list" class="provider-list"></div>
+        </section>
+
+        <section class="panel-section">
+          <h3 class="section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            &#33258;&#23450;&#20041;&#29926;&#29255;&#22320;&#22336;
+          </h3>
+          <div class="custom-url-form">
+            <input type="text" id="custom-name" placeholder="&#22270;&#28304;&#21517;&#31216;" class="input-field" />
+            <input type="text" id="custom-service-url" placeholder="&#26381;&#21153;&#22320;&#22336;&#65288;&#25903;&#25345; {x}&#12289;{y}&#12289;{z}&#12289;{s}&#65289;" class="input-field" />
+            <input type="text" id="custom-key" placeholder="Key&#65288;&#21487;&#36873;&#65289;" class="input-field" />
+            <p class="upgrade-hint">&#22320;&#22336;&#37324;&#21487;&#30452;&#25509;&#20889; <code>{key}</code> &#21344;&#20301;&#31526;&#65307;&#22914;&#26524;&#26410;&#20889;&#20294;&#22635;&#20889;&#20102; key&#65292;&#20250;&#33258;&#21160;&#36861;&#21152; <code>key=...</code>&#12290;</p>
+            <button id="btn-add-custom" class="btn btn-secondary btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              &#28155;&#21152;&#22270;&#28304;
+            </button>
+            <button id="btn-retry-failed-tiles" class="btn btn-secondary btn-lg hidden" style="min-width: 180px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"/>
+                <polyline points="1 20 1 14 7 14"/>
+                <path d="M3.51 9a9 9 0 0 1 14.13-3.36L23 10"/>
+                <path d="M20.49 15a9 9 0 0 1-14.13 3.36L1 14"/>
+              </svg>
+              &#21482;&#34917;&#25235;&#22833;&#36133;&#29926;&#29255;
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h3 class="section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            &#19979;&#36733;&#20219;&#21153;
+          </h3>
+          <div id="task-list" class="task-list">
+            <div class="task-empty">&#26242;&#26080;&#19979;&#36733;&#20219;&#21153;</div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="toolbar" id="toolbar">
+        <div class="toolbar-left">
+          <button id="btn-toggle-sidebar" class="btn btn-icon" title="&#20999;&#25442;&#20391;&#36793;&#26639;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <span class="toolbar-title" id="current-provider-name">Google &#21355;&#26143;</span>
+          <span id="map-zoom-display" class="map-zoom-badge">Zoom: --</span>
+        </div>
+        <div class="toolbar-center">
+          <button id="btn-draw-rect" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+            </svg>
+            &#26694;&#36873;&#19979;&#36733;&#21306;&#22495;
+          </button>
+          <button id="btn-upload-vector" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            &#23548;&#20837;&#30690;&#37327;&#33539;&#22260;
+          </button>
+          <input type="file" id="vector-upload" accept=".geojson,.json,.kml,.zip" style="display:none" />
+          <button id="btn-clear-rect" class="btn btn-ghost" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+            &#28165;&#38500;&#33539;&#22260;
+          </button>
+        </div>
+        <div class="toolbar-right">
+          <button id="btn-open-support" class="btn btn-icon btn-support-heart" aria-label="&#36190;&#36175;" title="&#36190;&#36175;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6.7-4.35-9.2-8.1C.77 9.92 2.14 5.5 6.1 4.53c2.14-.53 4.35.21 5.9 1.92 1.55-1.71 3.76-2.45 5.9-1.92 3.96.97 5.33 5.39 3.3 8.37C18.7 16.65 12 21 12 21z" />
+            </svg>
+          </button>
+          <button id="btn-fullscreen" class="btn btn-icon" title="Fullscreen (F11)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+          </button>
+          <button id="btn-settings" class="btn btn-icon" title="&#35774;&#32622;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="map" class="map-container"></div>
+
+      <div id="area-info" class="area-info hidden">
+        <div class="area-info-main">
+          <div class="info-row">
+            <span class="info-label">Zoom range</span>
+            <div class="zoom-range-control">
+              <div class="zoom-input-wrapper">
+                <span class="zoom-input-label">MIN</span>
+                <div class="zoom-spinner">
+                  <button class="spinner-btn" onclick="document.getElementById('zoom-min').stepDown(); document.getElementById('zoom-min').dispatchEvent(new Event('change'))">-</button>
+                  <input type="number" id="zoom-min" value="18" min="1" max="22" class="zoom-input" />
+                  <button class="spinner-btn" onclick="document.getElementById('zoom-min').stepUp(); document.getElementById('zoom-min').dispatchEvent(new Event('change'))">+</button>
+                </div>
+              </div>
+              <span class="zoom-separator">/</span>
+              <div class="zoom-input-wrapper">
+                <span class="zoom-input-label">MAX</span>
+                <div class="zoom-spinner">
+                  <button class="spinner-btn" onclick="document.getElementById('zoom-max').stepDown(); document.getElementById('zoom-max').dispatchEvent(new Event('change'))">-</button>
+                  <input type="number" id="zoom-max" value="18" min="1" max="22" class="zoom-input" />
+                  <button class="spinner-btn" onclick="document.getElementById('zoom-max').stepUp(); document.getElementById('zoom-max').dispatchEvent(new Event('change'))">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Resolution</span>
+            <div class="zoom-range-control res-display">
+              <div class="zoom-input-wrapper">
+                <span class="zoom-input-label">MIN</span>
+                <span id="res-min" class="info-value">--</span>
+              </div>
+              <span class="zoom-separator">/</span>
+              <div class="zoom-input-wrapper">
+                <span class="zoom-input-label">MAX</span>
+                <span id="res-max" class="info-value">--</span>
+              </div>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Bounds</span>
+            <div class="info-actions">
+              <button id="btn-locate-area" class="btn-action-mini" title="Locate current bounds">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M3 12h3m12 0h3M12 3v3m0 12v3" />
+                </svg>
+                Locate
+              </button>
+              <button id="btn-copy-coords" class="btn-action-mini" title="&#22797;&#21046;&#22352;&#26631;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                &#22797;&#21046;
+              </button>
+            </div>
+          </div>
+          <div class="coords-box-container">
+            <div id="area-coords" class="coords-box">--</div>
+          </div>
+          <div class="info-row tile-count-row">
+            <span class="info-label">Tile count</span>
+            <div class="tile-count-center">
+              <span id="tile-count" class="tile-count-badge">--</span>
+            </div>
+          </div>
+          <div class="info-row options-row">
+            <span class="info-label">Options</span>
+            <div class="options-container">
+              <label class="custom-checkbox">
+                <input type="checkbox" id="check-merge" checked>
+                <span class="checkbox-box"></span>
+                <span class="checkbox-label">Auto stitch merged image</span>
+              </label>
+            </div>
+          </div>
+          <div class="info-row actions">
+            <button id="btn-start-download" class="btn btn-accent btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Start download
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Download Progress Panel -->
+      <div id="download-panel" class="download-panel hidden">
+        <div class="download-panel-header">
+          <h3>���ؽ���</h3>
+          <div class="download-panel-actions">
+            <button id="btn-pause" class="btn btn-sm btn-ghost" title="��ͣ">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="4" width="4" height="16" />
+                <rect x="14" y="4" width="4" height="16" />
+              </svg>
+            </button>
+            <button id="btn-cancel" class="btn btn-sm btn-ghost" title="ȡ��">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="progress-bar-group">
+          <label class="progress-label">���ؽ���</label>
+          <div class="progress-bar-container">
+            <div id="progress-bar" class="progress-bar">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <span id="progress-text" class="progress-text">0%</span>
+          </div>
+        </div>
+        <div id="download-stage-text" class="download-stage-text">�ȴ���ʼ...</div>
+        
+        <div id="stitch-progress-group" class="progress-bar-group hidden">
+          <label class="progress-label">ƴ�ӽ���</label>
+          <div class="progress-bar-container stitching">
+            <div id="stitch-progress-bar" class="progress-bar">
+              <div id="stitch-progress-fill" class="progress-fill" style="background: linear-gradient(90deg, #10b981, #34d399); box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);"></div>
+            </div>
+            <span id="stitch-progress-text" class="progress-text" style="color: #10b981;">0%</span>
+          </div>
+        </div>
+        <div class="download-stats">
+          <div class="stat">
+            <span class="stat-label">������</span>
+            <span id="stat-downloaded" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">������</span>
+            <span id="stat-total" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">ʧ��</span>
+            <span id="stat-failed" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">�ٶ�</span>
+            <span id="stat-speed" class="stat-value">--</span>
+          </div>
+        </div>
+        <div id="download-error-log" class="download-error-log hidden">
+          <!-- Small scrollable list for recent errors -->
+        </div>
+        <div id="download-complete" class="download-complete hidden">
+          <p class="status-success">�������</p>
+          <div class="complete-actions">
+            <!-- Hidden original buttons as they are now automatic -->
+            <button id="btn-export-zip" class="hidden"></button>
+            <button id="btn-export-merged" class="hidden"></button>
+            
+
+            <button id="btn-open-folder" class="btn btn-secondary btn-lg hidden" style="min-width: 180px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+              ������Ŀ¼
+            </button>
+          </div>
+        </div>
+        <div id="download-error" class="download-error hidden">
+          <p class="error-msg">���ع����г��ִ������Ժ�����</p>
+          <div class="error-actions">
+            <button id="btn-retry-download" class="btn btn-ghost btn-sm" onclick="location.reload()">���¼���</button>
+          </div>
+        </div>
+      </div> <!-- Close download-panel -->
+
+      <!-- Wayback Swipe Comparison Mode -->
+      <div id="wayback-swipe-container" class="wayback-swipe hidden">
+        <!-- Swipe Handle (draggable curtain divider) -->
+        <div id="swipe-handle" class="swipe-handle">
+          <div class="swipe-handle-grip"></div>
+        </div>
+
+        <!-- Clip container for right layer (rendered behind, clipped) -->
+        <div id="swipe-clip-right" class="swipe-clip-right"></div>
+
+        <!-- Left Panel -->
+        <div id="wayback-panel-left" class="wayback-side-panel wayback-panel-left">
+          <div class="wayback-side-header">
+            <span class="wayback-side-label">���Ӱ��</span>
+            <span id="wayback-left-date" class="wayback-side-date">--</span>
+          </div>
+          <div id="wayback-left-list" class="wayback-date-list"></div>
+        </div>
+
+        <!-- Right Panel -->
+        <div id="wayback-panel-right" class="wayback-side-panel wayback-panel-right">
+          <div class="wayback-side-header">
+            <span class="wayback-side-label">�Ҳ�Ӱ��</span>
+            <span id="wayback-right-date" class="wayback-side-date">--</span>
+          </div>
+          <div id="wayback-right-list" class="wayback-date-list"></div>
+        </div>
+
+        <!-- Bottom status bar -->
+        <div id="wayback-status-bar" class="wayback-status-bar">
+          <div class="wayback-range-filter">
+            <div class="range-labels">
+              <span id="range-label-min">2014-02-20</span>
+              <span id="range-label-max">2026-02-26</span>
+            </div>
+            <div class="range-slider-base">
+              <div id="range-slider-track" class="slider-track"></div>
+              <div id="range-slider-fill" class="slider-range-fill"></div>
+              <input type="range" id="range-input-min" class="wayback-range-input" min="0" max="1000" value="0">
+              <input type="range" id="range-input-max" class="wayback-range-input" min="0" max="1000" value="1000">
+            </div>
+            <!-- Hidden original inputs to keep filter logic happy -->
+            <input type="date" id="wayback-start-date" class="hidden-date-input" style="display:none" />
+            <input type="date" id="wayback-end-date" class="hidden-date-input" style="display:none" />
+          </div>
+          <button id="btn-timeline-local" class="btn btn-sm btn-ghost btn-smart-filter" title="ʱ��ɸѡ" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>ʱ��ɸѡ</span>
+          </button>
+          <button id="btn-timeline-swipe" class="btn btn-sm btn-ghost btn-smart-filter active" title="˫���Ա�ģʽ">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="3" x2="12" y2="21"></line>
+              <polyline points="8 8 4 12 8 16"></polyline>
+              <polyline points="16 16 20 12 16 8"></polyline>
+            </svg>
+            <span>˫���Ա�</span>
+          </button>
+          <span id="timeline-current-date" class="wayback-status">������...</span>
+        </div>
+      </div>
+  </div> <!-- Close map-container -->
+  </main>
+
+  <!-- &#35774;&#32622; Modal -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>��������</h2>
+        <button id="btn-close-settings" class="btn btn-icon btn-ghost">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <label class="setting-label">���������߳���</label>
+          <input type="range" id="setting-concurrency" min="1" max="48" value="4" class="range-input" />
+          <span id="concurrency-value" class="setting-value">4</span>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">ʧ�����Դ���</label>
+          <input type="range" id="setting-retries" min="0" max="10" value="3" class="range-input" />
+          <span id="retries-value" class="setting-value">3</span>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">����ʱʱ�� (��)</label>
+          <input type="range" id="setting-timeout" min="5" max="60" value="15" class="range-input" />
+          <span id="timeout-value" class="setting-value">15s</span>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">����ļ���ʽ</label>
+          <select id="setting-format" class="select-field">
+            <option value="png">PNG</option>
+            <option value="jpg">JPEG</option>
+            <option value="webp">WebP</option>
+            <option value="tif" selected>TIFF (GeoTIFF/BigTIFF)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">��Ƭ����Ŀ¼��ʽ</label>
+          <select id="setting-folder" class="select-field">
+            <option value="zxy">{z}/{x}/{y}</option>
+            <option value="zyx">{z}/{y}/{x}</option>
+            <option value="flat">ƽ�̸�ʽ (z_x_y)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">���ͼ Token</label>
+          <input type="text" id="setting-tianditu-token" placeholder="�������ͼ����ƽ̨ Token" class="input-field" />
+        </div>
+        <div id="setting-local-path-group" class="setting-group hidden">
+          <label class="setting-label">�������ر���·��</label>
+          <div class="input-with-button">
+            <input type="text" id="setting-local-path" placeholder="��ѡ������Ŀ¼" class="input-field" readonly />
+            <button id="btn-browse-local" class="btn btn-sm btn-ghost">���...</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-save-settings" class="btn btn-primary">��������</button>
+      </div>
+    </div>
+  </div>
+  <!-- Member Center Modal -->
+  <div id="member-modal" class="modal hidden">
+    <div class="modal-content member-content">
+      <div class="modal-header draggable-handle">
+        <h2>��������</h2>
+        <button id="close-member" class="btn btn-icon btn-ghost btn-close" aria-label="�رյ�������">&times;</button>
+      </div>
+      <div class="modal-body profile-body">
+        <div class="member-nav">
+          <button type="button" class="member-nav-btn is-active" data-member-section="points">����Ȩ��</button>
+          <button type="button" class="member-nav-btn" data-member-section="security">�˺Ű�ȫ</button>
+        </div>
+
+        <section id="member-section-points" class="member-section member-section-points is-active">
+          <div class="profile-header">
+            <div class="profile-avatar" id="member-avatar">U</div>
+            <div class="profile-info">
+              <h3 id="member-username">Username</h3>
+              <span id="member-role-badge" class="role-badge">FREE</span>
+            </div>
+          </div>
+
+          <div class="profile-stats">
+            <div class="stat-card">
+              <span class="stat-label">ʣ�����</span>
+              <div class="stat-main">
+                <span id="member-points-balance" class="stat-value">0</span>
+              </div>
+            </div>
+            <div id="member-dl-card" class="stat-card">
+              <span class="stat-label">�ۼƳ�ֵ</span>
+              <div class="stat-main">
+                <span id="member-total-recharged" class="stat-value">0</span>
+                <span class="stat-divider">Ԫ</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">�ۼ�������Ƭ</span>
+              <div class="stat-main">
+                <span id="member-total-downloaded" class="stat-value">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="security-entry-card">
+            <div class="security-entry-copy">
+              <h4>�˺Ű�ȫ����</h4>
+              <p>�����䡢��֤������޸�����ͳһ�ڡ��˺Ű�ȫ���ﴦ����</p>
+            </div>
+            <button id="btn-go-security-center" class="btn btn-secondary">ȥ�˺Ű�ȫ</button>
+          </div>
+          <div id="member-security-advice" class="security-advice hidden"></div>
+
+          <div class="upgrade-section">
+            <h4>Ȩ��״̬</h4>
+            <div class="member-meta-grid">
+              <div class="meta-card">
+                <span class="stat-label">��������</span>
+                <span id="member-acceleration-status" class="status-pill locked">δ����</span>
+              </div>
+              <div class="meta-card">
+                <span class="stat-label">1�궩��</span>
+                <span id="member-annual-status" class="status-pill locked">δ��ͨ</span>
+              </div>
+            </div>
+
+            <div id="free-claim-panel" class="claim-panel">
+              <div>
+                <h4>�����ȡ 600 ��</h4>
+                <p class="upgrade-hint">����û���ʼ����Ϊ 0��������Կ��������ȡһ�� 600 �㡣</p>
+              </div>
+              <div class="claim-form">
+                <input type="text" id="free-claim-key" class="input-field" placeholder="������ȡ��Կ" />
+                <button id="btn-claim-free-points" class="btn btn-secondary">������ȡ</button>
+              </div>
+              <p id="free-claim-status" class="upgrade-hint"></p>
+            </div>
+
+            <h4>��ֵ�ײ�</h4>
+            <div id="member-package-list" class="package-grid"></div>
+            <div class="payment-history-card">
+              <div class="payment-history-head">
+                <div>
+                  <h4>ɨ�붩��</h4>
+                  <p>ɨ�븶���ȴ�����Աȷ�ϵ��ˣ����ͨ������Զ������ײ�Ȩ�档</p>
+                </div>
+                <button id="btn-refresh-manual-orders" class="btn btn-secondary btn-sm">ˢ�¶���</button>
+              </div>
+              <div id="manual-payment-order-list" class="manual-payment-order-list">
+                <div class="manual-payment-empty">����ɨ���տ����</div>
+              </div>
+            </div>
+            <p class="upgrade-hint">* �ۼƳ�ֵ�� 100 Ԫ�Զ������������ء�999 Ԫ1�궩��Ϊ������Ա���������ء�</p>
+          </div>
+        </section>
+
+        <section id="member-section-security" class="member-section member-section-security">
+          <div class="security-panel">
+            <div class="security-panel-header">
+              <h4>�˺Ű�ȫ</h4>
+              <span class="security-panel-note">�޸�������ˢ�µ�ǰ��¼�Ự��</span>
+            </div>
+            <div class="security-grid">
+              <div class="meta-card">
+                <span class="stat-label">�����¼</span>
+                <span id="member-last-login" class="status-pill locked">--</span>
+              </div>
+              <div class="meta-card">
+                <span class="stat-label">�������</span>
+                <span id="member-password-updated" class="status-pill locked">--</span>
+              </div>
+              <div class="meta-card">
+                <span class="stat-label">����</span>
+                <span id="member-email" class="status-pill locked">--</span>
+              </div>
+              <div class="meta-card">
+                <span class="stat-label">����״̬</span>
+                <span id="member-email-status" class="status-pill locked">δ����</span>
+              </div>
+            </div>
+            <div class="security-form security-form-email">
+              <input type="email" id="security-email" class="input-field" placeholder="�����ַ" autocomplete="email" />
+              <button id="btn-send-email-code" class="btn btn-secondary">������֤��</button>
+            </div>
+            <div class="security-form security-form-email">
+              <input type="text" id="security-email-code" class="input-field" placeholder="6λ��֤��" inputmode="numeric" autocomplete="one-time-code" />
+              <button id="btn-verify-email" class="btn btn-ghost">��֤����</button>
+            </div>
+            <p id="security-email-status" class="upgrade-hint"></p>
+            <div class="security-form">
+              <input type="password" id="security-current-password" class="input-field" placeholder="��ǰ����" autocomplete="current-password" />
+              <input type="password" id="security-new-password" class="input-field" placeholder="�����루����8λ������ĸ�����֣�" autocomplete="new-password" />
+              <input type="password" id="security-confirm-password" class="input-field" placeholder="ȷ��������" autocomplete="new-password" />
+              <button id="btn-change-password" class="btn btn-secondary">�޸�����</button>
+            </div>
+            <p id="security-password-status" class="upgrade-hint"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div id="support-modal" class="modal hidden">
+    <div class="modal-content support-content">
+      <div class="modal-header">
+        <h2>&#20851;&#27880;&#19982;&#36190;&#36175;</h2>
+        <button id="close-support" class="btn btn-icon btn-ghost btn-close support-close-btn" aria-label="&#20851;&#38381;&#20851;&#27880;&#19982;&#36190;&#36175;&#31383;&#21475;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="M6 6 18 18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body support-body">
+        <div class="support-intro">
+          &#20851;&#27880;&#20844;&#20247;&#21495;&#33719;&#21462;&#26356;&#26032;&#19982;&#20351;&#29992;&#25216;&#24039;&#65307;&#22914;&#26524;&#36825;&#20010;&#24037;&#20855;&#23545;&#20320;&#26377;&#24110;&#21161;&#65292;&#27426;&#36814;&#38543;&#32536;&#36190;&#36175;&#65292;&#25903;&#25345;&#21518;&#32493;&#25345;&#32493;&#26356;&#26032;&#12290;
+        </div>
+        <div class="support-contact-bar">
+          <div class="support-contact-copy">
+            <span class="support-contact-label">&#24494;&#20449;&#21495;</span>
+            <strong id="support-wechat-id" class="support-contact-id">evospatial</strong>
+            <p id="support-wechat-note" class="support-contact-note">&#28155;&#21152;&#26102;&#35831;&#22791;&#27880;&#65306;EMAPDOWN</p>
+          </div>
+          <button id="btn-copy-support-wechat" class="btn btn-secondary support-contact-btn">&#22797;&#21046;&#24494;&#20449;&#21495;</button>
+        </div>
+        <div class="support-grid">
+          <div class="support-card support-card-feature">
+            <span class="support-label">&#20844;&#20247;&#21495;</span>
+            <div id="support-official-account-name" class="support-title">EVOS&#26131;&#30693;&#26102;&#31354;</div>
+            <p id="support-official-account-note" class="support-note">&#20851;&#27880;&#20844;&#20247;&#21495;&#65292;&#33719;&#21462;&#26356;&#26032;&#12289;&#20351;&#29992;&#25216;&#24039;&#19982;&#39033;&#30446;&#21160;&#24577;&#12290;</p>
+            <div class="support-qr-shell">
+              <div id="support-official-account-qr-placeholder" class="support-qr-placeholder">&#28155;&#21152;&#20844;&#20247;&#21495;&#20108;&#32500;&#30721;</div>
+              <img id="support-official-account-qr-image" class="support-qr-image hidden" alt="&#20844;&#20247;&#21495;&#20108;&#32500;&#30721;" />
+            </div>
+            <button id="btn-copy-official-account" class="btn btn-secondary support-copy-btn">&#22797;&#21046;&#20844;&#20247;&#21495;&#21517;&#31216;</button>
+          </div>
+          <div class="support-card support-card-feature">
+            <span class="support-label">&#36190;&#36175;</span>
+            <div id="support-reward-title" class="support-title">&#36190;&#36175;</div>
+            <p id="support-reward-note" class="support-note">&#22914;&#26524;&#36825;&#20010;&#24037;&#20855;&#23545;&#20320;&#26377;&#24110;&#21161;&#65292;&#27426;&#36814;&#38543;&#32536;&#36190;&#36175;&#65292;&#25903;&#25345;&#21518;&#32493;&#25345;&#32493;&#26356;&#26032;&#12290;</p>
+            <div class="support-qr-shell">
+              <div id="support-reward-qr-placeholder" class="support-qr-placeholder">&#28155;&#21152;&#36190;&#36175;&#20108;&#32500;&#30721;</div>
+              <img id="support-reward-qr-image" class="support-qr-image hidden" alt="&#36190;&#36175;&#20108;&#32500;&#30721;" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="manual-payment-modal" class="modal hidden">
+    <div class="modal-content payment-modal-content">
+      <div class="modal-header">
+        <h2>ɨ��֧��</h2>
+        <button id="close-manual-payment" class="btn btn-icon btn-ghost btn-close" aria-label="�ر�ɨ��֧������">&times;</button>
+      </div>
+      <div class="modal-body payment-modal-body">
+        <div class="payment-modal-main">
+          <div class="payment-qr-shell">
+            <div id="manual-payment-qr-placeholder" class="payment-qr-placeholder">���������տ��ά��</div>
+            <img id="manual-payment-qr-image" class="payment-qr-image hidden" alt="�տ��ά��" />
+          </div>
+          <div class="payment-modal-copy">
+            <span class="payment-modal-kicker" id="manual-payment-channel">��ά���տ�</span>
+            <h3 id="manual-payment-package-name">��ֵ�ײ�</h3>
+            <div class="payment-order-amount"><span id="manual-payment-amount">0</span> Ԫ</div>
+            <div class="payment-order-meta">
+              <div class="payment-order-meta-row">
+                <span>������</span>
+                <strong id="manual-payment-order-no">--</strong>
+              </div>
+              <div class="payment-order-meta-row">
+                <span>�տ</span>
+                <strong id="manual-payment-receiver">EMAPDOWN</strong>
+              </div>
+              <div class="payment-order-meta-row">
+                <span>����Ȩ��</span>
+                <strong id="manual-payment-summary">--</strong>
+              </div>
+            </div>
+            <p id="manual-payment-note" class="payment-modal-note">��ɨ��֧�������ڸ��ע����д�����š�</p>
+            <div class="payment-modal-actions">
+              <button id="btn-copy-manual-order-no" class="btn btn-secondary">���ƶ�����</button>
+              <button id="btn-manual-payment-paid" class="btn btn-primary">����֧�����ȴ����</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="about-modal" class="modal hidden">
+    <div class="modal-content about-content">
+      <div class="modal-header">
+        <h2>���� EMAPDOWN</h2>
+        <button id="close-about" class="btn btn-icon btn-ghost btn-close" aria-label="�رչ��ڴ���">&times;</button>
+      </div>
+      <div class="modal-body about-body">
+        <div class="about-hero">
+          <div class="about-mark">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="10" r="3"/>
+              <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/>
+            </svg>
+          </div>
+          <div class="about-copy">
+            <span class="about-kicker">&#26412;&#22320;&#26700;&#38754;&#29256;</span>
+            <h3>EMAPDOWN</h3>
+            <p id="about-description">&#26412;&#22320;&#20248;&#20808;&#30340;&#26700;&#38754;&#22320;&#22270;&#19979;&#36733;&#19982;&#25340;&#25509;&#24037;&#20316;&#21488;</p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-stat-card">
+            <span class="about-stat-label">��ǰ�汾</span>
+            <strong id="about-version">--</strong>
+          </div>
+          <div class="about-stat-card">
+            <span class="about-stat-label">���л���</span>
+            <strong id="about-platform">�����</strong>
+          </div>
+        </div>
+        <div class="about-surface">
+          <div class="about-surface-row">
+            <span>&#36816;&#34892;&#27169;&#24335;</span>
+            <strong id="about-server-url">--</strong>
+          </div>
+          <div class="about-surface-row">
+            <span>���ں�</span>
+            <strong id="about-official-account">--</strong>
+          </div>
+          <div class="about-surface-row">
+            <span>΢��</span>
+            <strong id="about-support-wechat">evospatial</strong>
+          </div>
+        </div>
+        <div class="about-official-account-preview">
+          <div class="about-official-account-copy">
+            <span class="about-preview-label">&#20844;&#20247;&#21495;&#20108;&#32500;&#30721;</span>
+            <strong id="about-official-account-preview-name">EVOS&#26131;&#30693;&#26102;&#31354;</strong>
+          </div>
+          <img id="about-official-account-preview" class="about-official-account-preview-image" alt="&#20844;&#20247;&#21495;&#20108;&#32500;&#30721;" />
+        </div>
+        <div class="about-actions">
+          <button id="btn-about-support" class="btn btn-secondary">&#20851;&#27880; / &#36190;&#36175;</button>
+          <button id="btn-about-close" class="btn btn-primary">&#20851;&#38381;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="points-required-modal" class="modal hidden notice-modal" aria-hidden="true">
+    <div class="modal-content notice-content" role="dialog" aria-modal="true" aria-labelledby="points-required-title">
+      <div class="notice-shell">
+        <div class="notice-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3 4 7v6c0 5 3.4 7.7 8 8 4.6-.3 8-3 8-8V7l-8-4Z" />
+            <path d="M12 8v5" />
+            <circle cx="12" cy="16" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div class="notice-copy">
+          <h3 id="points-required-title">��������</h3>
+          <p id="points-required-message">�������㣬������ȡ���ֵ��</p>
+        </div>
+      </div>
+      <div class="notice-actions">
+        <button id="dismiss-points-required" class="btn btn-secondary">�Ժ���˵</button>
+        <button id="close-points-required" class="btn btn-primary">ȥ��ȡ/��ֵ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Management Modal -->
+  <div id="admin-modal" class="modal hidden">
+    <div class="modal-content admin-content">
+      <div class="modal-header">
+        <h2>����Ա�û����</h2>
+        <button id="close-admin" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="admin-summary-grid">
+          <div class="admin-summary-card">
+            <span class="admin-summary-label">�û�����</span>
+            <strong id="admin-stat-total" class="admin-summary-value">0</strong>
+          </div>
+          <div class="admin-summary-card">
+            <span class="admin-summary-label">PRO �û�</span>
+            <strong id="admin-stat-pro" class="admin-summary-value">0</strong>
+          </div>
+          <div class="admin-summary-card">
+            <span class="admin-summary-label">��������</span>
+            <strong id="admin-stat-boost" class="admin-summary-value">0</strong>
+          </div>
+          <div class="admin-summary-card">
+            <span class="admin-summary-label">ƽ̨������</span>
+            <strong id="admin-stat-points" class="admin-summary-value">0</strong>
+          </div>
+        </div>
+        <div class="admin-workspace">
+          <section class="admin-table-panel">
+            <div class="admin-toolbar">
+              <input type="text" id="admin-user-search" placeholder="�����û���..." class="input-field" />
+              <button id="btn-refresh-users" class="btn btn-secondary btn-sm">ˢ���б�</button>
+            </div>
+            <div class="admin-table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>�û���</th>
+                    <th>����</th>
+                    <th>ʣ�����</th>
+                    <th>�ۼƳ�ֵ</th>
+                    <th>����״̬</th>
+                    <th>����</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-user-list">
+                  <!-- JS auto filled -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="admin-side-panel">
+            <div id="admin-selected-empty" class="admin-empty-state">
+              <h3>ѡ��һ���û�</h3>
+              <p>������б��е���û����������͵����������ۼƳ�ֵ����ͨ���Ļ������ɫ��</p>
+            </div>
+
+            <div id="admin-selected-panel" class="admin-side-shell hidden">
+              <div class="admin-selected-switcher">
+                <label for="admin-selected-user-search">�л������û�</label>
+                <input type="text" id="admin-selected-user-search" class="input-field" placeholder="�����û����� ID" />
+                <div id="admin-selected-user-options" class="admin-selected-user-options"></div>
+              </div>
+
+              <div class="admin-user-hero">
+                <div class="admin-user-avatar" id="admin-selected-avatar">U</div>
+                <div class="admin-user-meta">
+                  <div class="admin-user-name-row">
+                    <h3 id="admin-selected-name">δѡ���û�</h3>
+                    <span id="admin-selected-role-badge" class="admin-badge free">FREE</span>
+                  </div>
+                  <p id="admin-selected-meta" class="admin-user-subtitle">ID --</p>
+                </div>
+              </div>
+
+              <div class="admin-mini-grid">
+                <div class="admin-mini-card">
+                  <span class="admin-mini-label">ʣ�����</span>
+                  <strong id="admin-selected-points" class="admin-mini-value">0</strong>
+                </div>
+                <div class="admin-mini-card">
+                  <span class="admin-mini-label">�ۼƳ�ֵ</span>
+                  <strong id="admin-selected-recharge" class="admin-mini-value">0 Ԫ</strong>
+                </div>
+                <div class="admin-mini-card">
+                  <span class="admin-mini-label">���ĵ���</span>
+                  <strong id="admin-selected-annual" class="admin-mini-value">δ��ͨ</strong>
+                </div>
+                <div class="admin-mini-card">
+                  <span class="admin-mini-label">�˺�״̬</span>
+                  <strong id="admin-selected-status" class="admin-mini-value">��ͨ�û�</strong>
+                </div>
+                <div class="admin-mini-card">
+                  <span class="admin-mini-label">&#27880;&#20876;&#37038;&#31665;</span>
+                  <strong id="admin-selected-email" class="admin-mini-value">Not Set</strong>
+                </div>
+                <div class="admin-mini-card">
+                  <span class="admin-mini-label">&#27880;&#20876;&#37038;&#31665; Status</span>
+                  <strong id="admin-selected-email-status" class="admin-mini-value">Unverified</strong>
+                </div>
+              </div>
+
+              <div class="admin-action-stack">
+                <section class="admin-action-card">
+                  <div class="admin-action-head">
+                    <h4>��������</h4>
+                    <span>����ǰ�˺�ֱ�Ӽӵ�</span>
+                  </div>
+                  <div class="admin-quick-actions">
+                    <button class="btn btn-ghost btn-admin-quick" data-admin-points="600">+600</button>
+                    <button class="btn btn-ghost btn-admin-quick" data-admin-points="3000">+3000</button>
+                    <button class="btn btn-ghost btn-admin-quick" data-admin-points="10000">+10000</button>
+                  </div>
+                  <div class="admin-inline-form">
+                    <input type="number" id="admin-gift-points-input" min="1" step="1" placeholder="�Զ������" class="input-field" />
+                    <button id="btn-admin-gift-points" class="btn btn-primary">���͵���</button>
+                  </div>
+                </section>
+
+                <section class="admin-action-card">
+                  <div class="admin-action-head">
+                    <h4>�ۼƳ�ֵ����</h4>
+                    <span>���ھ�����ʷ���ݻ�ֱ�ӽ�����������</span>
+                  </div>
+                  <div class="admin-inline-form">
+                    <input type="number" id="admin-add-recharge-input" min="1" step="1" placeholder="���ӽ�Ԫ��" class="input-field" />
+                    <button id="btn-admin-add-recharge" class="btn btn-secondary">���ӳ�ֵ</button>
+                  </div>
+                </section>
+
+                <section class="admin-action-card">
+                  <div class="admin-action-head">
+                    <h4>���Ŀ�ͨ</h4>
+                    <span>���Ͷ���������ֱ�������ǰ����</span>
+                  </div>
+                  <div class="admin-inline-form">
+                    <input type="number" id="admin-grant-annual-input" min="1" step="1" placeholder="��������" class="input-field" />
+                    <button id="btn-admin-grant-annual" class="btn btn-secondary">���Ͷ���</button>
+                  </div>
+                  <button id="btn-admin-clear-annual" class="btn btn-ghost admin-danger-btn">�������</button>
+                </section>
+
+                <section class="admin-action-card">
+                  <div class="admin-action-head">
+                    <h4>��ɫ�л�</h4>
+                    <span>�л�Ϊ����Ա��ָ���ͨ�û�</span>
+                  </div>
+                  <div class="admin-inline-form">
+                    <select id="admin-role-select" class="input-field">
+                      <option value="free">��ͨ�û�</option>
+                      <option value="admin">����Ա</option>
+                    </select>
+                    <button id="btn-admin-save-role" class="btn btn-secondary">�����ɫ</button>
+                  </div>
+                </section>
+
+                <section class="admin-action-card">
+                  <div class="admin-action-head">
+                    <h4>&#36134;&#21495; Controls</h4>
+                    <span>Disable sign-in or issue a one-time reset code for the selected user</span>
+                  </div>
+                  <div class="admin-inline-form">
+                    <button id="btn-admin-toggle-disable" class="btn btn-ghost admin-danger-btn">Disable &#36134;&#21495;</button>
+                    <button id="btn-admin-issue-reset" class="btn btn-secondary">Issue Reset Code</button>
+                  </div>
+                  <p id="admin-reset-code-output" class="admin-feedback hidden"></p>
+                </section>
+
+                <section class="admin-action-card">
+                  <div class="admin-action-head">
+                    <h4>Auth Audit</h4>
+                    <span>Recent sign-in, password, and email security events for the selected user</span>
+                  </div>
+                  <div class="admin-inline-form">
+                    <select id="admin-audit-type-filter" class="input-field">
+                      <option value="">All Events</option>
+                      <option value="login">Login</option>
+                      <option value="logout">Logout</option>
+                      <option value="password_change">&#23494;&#30721; Change</option>
+                      <option value="password_reset">&#23494;&#30721; Reset</option>
+                      <option value="password_reset_email">Reset &#27880;&#20876;&#37038;&#31665;</option>
+                      <option value="email_verification_request">Verify &#27880;&#20876;&#37038;&#31665; Request</option>
+                      <option value="email_verification">Verify &#27880;&#20876;&#37038;&#31665;</option>
+                      <option value="account_disabled">&#36134;&#21495; Disabled</option>
+                      <option value="account_enabled">&#36134;&#21495; Enabled</option>
+                      <option value="password_reset_code_issued">Admin Reset Code</option>
+                    </select>
+                    <select id="admin-audit-status-filter" class="input-field">
+                      <option value="">All Statuses</option>
+                      <option value="success">Success</option>
+                      <option value="failed">Failed</option>
+                      <option value="blocked">Blocked</option>
+                      <option value="locked">Locked</option>
+                    </select>
+                  </div>
+                  <div class="admin-inline-form">
+                    <button id="btn-admin-refresh-audit" class="btn btn-ghost">Refresh Audit</button>
+                    <button id="btn-admin-load-more-audit" class="btn btn-secondary">Load More</button>
+                  </div>
+                  <div id="admin-audit-list" class="admin-audit-list">
+                    <div class="admin-audit-empty">Select a user to load recent auth events.</div>
+                  </div>
+                </section>
+
+                <p id="admin-action-feedback" class="admin-feedback hidden"></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="admin-payment-shell">
+          <div class="admin-payment-head">
+            <div>
+              <h3>ɨ���տ����</h3>
+              <p>�鿴����˶������ֶ�ȷ�ϵ��ˣ�ͨ������Զ����Ŷ�Ӧ�ײ�Ȩ�档</p>
+            </div>
+            <div class="admin-payment-controls">
+              <select id="admin-payment-status-filter" class="input-field">
+                <option value="pending">�����</option>
+                <option value="approved">��ͨ��</option>
+                <option value="rejected">�Ѳ���</option>
+                <option value="">ȫ������</option>
+              </select>
+              <button id="btn-refresh-payment-orders" class="btn btn-secondary btn-sm">ˢ�¶���</button>
+            </div>
+          </div>
+          <div id="admin-payment-order-list" class="admin-payment-order-list">
+            <div class="admin-payment-empty">����ɨ�붩����</div>
+          </div>
+        </section>
+
+        <section class="admin-key-shell">
+          <div class="admin-key-head">
+            <div>
+              <h3>��ȡ��Կ����</h3>
+              <p>����һ���Ի��޴���Կ��������Ч�ڣ���֧�����á�ͣ�á�ɾ����</p>
+            </div>
+            <button id="btn-refresh-claim-keys" class="btn btn-secondary btn-sm">ˢ����Կ</button>
+          </div>
+
+          <div class="admin-key-generator">
+            <div class="admin-key-form-grid">
+              <input type="text" id="admin-claim-prefix" class="input-field" placeholder="ǰ׺������ EMAP" value="EMAP" />
+              <input type="number" id="admin-claim-count" class="input-field" min="1" max="20" step="1" placeholder="��������" value="1" />
+              <input type="number" id="admin-claim-points" class="input-field" min="1" step="1" placeholder="���͵���" value="600" />
+              <input type="number" id="admin-claim-max-uses" class="input-field" min="1" step="1" placeholder="���ô���" value="1" />
+              <input type="datetime-local" id="admin-claim-expires-at" class="input-field" />
+              <input type="text" id="admin-claim-note" class="input-field" placeholder="��ע������ ����� / ������" />
+            </div>
+            <div class="admin-key-actions">
+              <button id="btn-admin-generate-claim-keys" class="btn btn-primary">������Կ</button>
+            </div>
+            <p id="admin-claim-key-feedback" class="admin-feedback hidden"></p>
+          </div>
+
+          <div id="admin-claim-key-list" class="admin-key-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
+
+

@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" 
+	xmlns:atom="http://www.w3.org/2005/Atom" 
+	xmlns:gx="http://www.google.com/kml/ext/2.2" 
+	>
+<Document>
+	<name>test_emap</name>
+	<Placemark>
+		<name>test_emap</name>
+		<Style>
+			<LineStyle><color>7fff0000</color><width>1</width></LineStyle>
+			<PolyStyle><color>7fff0000</color></PolyStyle>
+		</Style>
+		<OvCoordType>CGCS2000</OvCoordType>
+			<Polygon>
+				<tessellate>1</tessellate>
+				<outerBoundaryIs>
+					<LinearRing>
+						<coordinates>110.76584458,24.06333949,0 110.76728225,24.06517142,0 110.77099979,24.06481875,0 110.77226043,24.06256557,0 110.77242136,24.05981762,0 110.76751828,24.05878896,0 110.76370955,24.05995478,0 110.76584458,24.06333949,0 </coordinates>
+					</LinearRing>
+				</outerBoundaryIs>
+			</Polygon>
+	</Placemark>
+</Document>
+</kml>

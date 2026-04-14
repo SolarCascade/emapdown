@@ -1,0 +1,12 @@
+{
+  "id": "env-day-clear-01",
+  "label": "Day Clear",
+  "skyMode": "bright-day",
+  "fogDensity": 0.0012,
+  "lightDirection": {
+    "heading": 135.0,
+    "pitch": -38.0
+  },
+  "shadowMode": "soft",
+  "toneStyle": "clean-cinematic"
+}
